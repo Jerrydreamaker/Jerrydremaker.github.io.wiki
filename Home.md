@@ -11,12 +11,13 @@
 ## JAVASE
 ### JVM
 ### 并发编程
-
 ## JAVAEE
+### Spring Boot
 ### 持久化层框架
 #### Hibernate
 # 设计模式
-
+## 单例模式
+## 观察者模式
 # 数据库
 ## PostgreSQL
 ## Redis
