@@ -17,13 +17,14 @@
 
 ### 2.2.2 责任链模式
 
-## 实现
-### 基于 JDK 的实现
-### 基于 Cglib 的实现
-# Spring AOP经典代码解读
-## 事务控制 @Transactional
-## 安全校验 @PreAuthorize
+## 2.3 实现
+### 2.3.1 基于 JDK 的实现
+### 2.3.2 基于 Cglib 的实现
+# 3. Spring AOP经典代码解读
+## 3.1 事务控制 @Transactional
+## 3.2 安全校验 @PreAuthorize
 url 被指定的用户访问。
-## @Cacheable
+## 3.3 缓存管理 @Cacheable
+
 # 参考资料
 [揭秘 Spring AOP](https://www.imooc.com/learn/869)
