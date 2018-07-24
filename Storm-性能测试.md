@@ -17,3 +17,9 @@
 | HKQTSInfo |ParseBolt|
 | HKQTSInfoExtend| MatchTargetBolt|
 | HKQTSInfoExtend| RegionJudgeBolt|
+# 指标监控
+* 监控工具安装。
+* 使用 SCP 和 CP 命令查看网络磁盘峰值。
+网络监控命令：nload(待安装)。
+磁盘监控工具：iostat。
+内存&CPU：top。
