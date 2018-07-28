@@ -5,13 +5,25 @@
 ##  2.1 BeanFactory
 ![BeanFactory定义的功能](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/BeanFactory定义的功能.PNG)  
 </br>主要定义了作为容器具备的基本功能。
+
 </br>
+
 | 方法 |功能 |  
 | ------ | ------ |
-| getBean |Kafka Write| 
-|  |ParseBolt|
-| HKQTSInfoExtend| MatchTargetBolt|
-| HKQTSInfoExtend| RegionJudgeBolt|
+| Object getBean(String name) |Kafka Write| 
+| <T> T getBean(String name,Class<T> requireType) |ParseBolt|
+| Object getBean(String name,Object... args)| MatchTargetBolt|
+| boolean containsBean(String name)| RegionJudgeBolt|
+| boolean isSinggleton(String name)| RegionJudgeBolt|
+| boolean isPrototype(String name)| RegionJudgeBolt|
+| boolean isTypeMatch(String name,Class targetType)| RegionJudgeBolt|
+| Class getType(String name)| RegionJudgeBolt|
+| String[] getAliases(String name)| RegionJudgeBolt|
+
+
+
+
+
 ## 2.2 XmlBeanFactory 的初始化
 * 调用 成员变量 reader 的loadBeanDefinitions(resource) 方法根据 resource 对象生成 Definition 对象。
 ## 2.3 ApplicationContext 接口
