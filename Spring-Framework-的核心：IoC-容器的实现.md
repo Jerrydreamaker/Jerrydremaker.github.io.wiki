@@ -1,6 +1,7 @@
 在上文 Tomcat 实现 根据 web.xml 文件配置和浏览器请求，生成对应的 Servlet 响应请求的基础上，本文主要思考的问题是 Spring 中的对象依赖关系管理（IoC）如何实现。
 # 1. BeanFactory
-主要定义了作为容器具备的基本功能。
+![BeanFactory定义的功能](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/BeanFactory定义的功能.PNG)  
+</br>主要定义了作为容器具备的基本功能。
 # 2. XmlBeanFactory 的初始化
 * 调用 成员变量 reader 的loadBeanDefinitions(resource) 方法根据 resource 对象生成 Definition 对象。
 # 3. ApplicationContext 接口
