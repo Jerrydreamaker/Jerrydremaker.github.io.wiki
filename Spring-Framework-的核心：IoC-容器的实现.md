@@ -2,23 +2,30 @@
 # 1. 实现功能
 
 # 2. 实现原理
+| 方法 | 类型 |功能 |  
+| ------ | ------ | ------ |
+| BeanFactory | 接口 | 主要定义了作为容器具备的基本功能。 | 
+| XmlBeanFactory | 接口 |  |
+| ApplicationContext | 接口 |  |
+| FileSystemXmlApplicationContext | 类 |  |
+
+
 ##  2.1 BeanFactory
 ![BeanFactory定义的功能](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/BeanFactory定义的功能.PNG)  
-</br>主要定义了作为容器具备的基本功能。
 
 </br>
 
 | 方法 |功能 |  
 | ------ | ------ |
-| Object getBean(String name) |Kafka Write| 
-| <T> T getBean(String name,Class<T> requireType) |ParseBolt|
-| Object getBean(String name,Object... args)| MatchTargetBolt|
-| boolean containsBean(String name)| RegionJudgeBolt|
-| boolean isSinggleton(String name)| RegionJudgeBolt|
-| boolean isPrototype(String name)| RegionJudgeBolt|
-| boolean isTypeMatch(String name,Class targetType)| RegionJudgeBolt|
-| Class getType(String name)| RegionJudgeBolt|
-| String[] getAliases(String name)| RegionJudgeBolt|
+| Object getBean(String name) |根据 bean 名称获取注册的 bean 对象| 
+| <T> T getBean(String name,Class<T> requireType) |根据 bean 名称和Type属性 获取注册的 bean 对象|
+| Object getBean(String name,Object... args)| 根据 bean 名称和参数 获取注册的 bean 对象|
+| boolean containsBean(String name)| 根据 bean 名称判断 bean 对象是否已注册。|
+| boolean isSinggleton(String name)| 根据 bean 名称判断 bean 对象是否为单例。|
+| boolean isPrototype(String name)| 根据 bean 名称判断 bean 对象是否为多例。|
+| boolean isTypeMatch(String name,Class targetType)| 根据 bean 名称判断 bean 对象是否为给定类型。|
+| Class getType(String name)| 根据 bean 名称查询 bean 对象的类型。|
+| String[] getAliases(String name)| 根据 bean 名称查询 bean 对象的别名。|
 
 
 
