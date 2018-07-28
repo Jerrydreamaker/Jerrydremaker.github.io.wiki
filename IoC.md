@@ -44,5 +44,6 @@
 BeanDefinition 是 POJO（Controller、Service、Dao） 对象在 IoC 容器中的抽象。
 
 # 参考资料
+Spring Framework 的核心：IoC 容器的实现
 
 
