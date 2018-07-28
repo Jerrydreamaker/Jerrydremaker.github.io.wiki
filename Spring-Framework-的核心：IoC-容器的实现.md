@@ -5,7 +5,7 @@
 | 方法 | 类型 |功能 |  
 | ------ | ------ | ------ |
 | BeanFactory | 接口 | 主要定义了作为容器具备的基本功能。 | 
-| XmlBeanFactory | 接口 |  |
+| XmlBeanFactory | 接口 | 主要是 |
 | ApplicationContext | 接口 |  |
 | FileSystemXmlApplicationContext | 类 |  |
 
@@ -42,5 +42,7 @@
 ### 2.5.2 BeanDefinition 的载入和解析
 把用户定义好的 Bean 表示成 IoC 容器的内部数据结构（BeanDefinition）。
 BeanDefinition 是 POJO（Controller、Service、Dao） 对象在 IoC 容器中的抽象。
-# 6. FileSystemApplicationContext
+
+# 参考资料
+
 
