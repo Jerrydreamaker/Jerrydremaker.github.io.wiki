@@ -16,4 +16,9 @@
 ![Java 内存模型-同步规则v2.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Java%20内存模型-同步规则v2.PNG)
 ![Java 内存模型-同步规则v3.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Java%20内存模型-同步规则v3.PNG)
 
+* Read和Load之间，store和write之间和插入其他指令。
+* 变量改变后同步给主内存，Assign和Store操作是否连续。
+* Read和Load按顺序(非连续)出现，store和write操作按顺序（非连续）出现。
+
+
 
