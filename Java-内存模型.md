@@ -11,5 +11,9 @@
 |assign(赋值)||
 |store(存储)||
 |write(写入)||
+# 3. 同步规则
+![Java 内存模型-同步规则v1.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Java%20内存模型-同步规则v1.PNG)
+![Java 内存模型-同步规则v2.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Java%20内存模型-同步规则v2.PNG)
+![Java 内存模型-同步规则v3.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Java%20内存模型-同步规则v3.PNG)
 
 
