@@ -267,7 +267,7 @@ postgres=# select client_addr,sync_state from pg_stat_replication;
 ---------------+------------
  192.168.1.147 | async
 (1 行记录)
-``
+```
 ### 2.3.2 ps aux | grep postgres查看wal进行，主服务器上描述是sender，备份服务器上描述是reciver，说明备份复制部署成功。
 
 3、PGPool-ii安装和配置
@@ -383,15 +383,19 @@ SELECT get_user_email(’Sven’);
 SELECT get_user_email(’Marko’);
 SELECT get_user_email(’Steve’);
 
-5、PostGIS安装
+# 5. PostGIS安装
 PostGIS有两种安装方式，yum方式和源码编译。其中pgpool两种方式皆可，PostgreSQL_XL集群使用源码安装。
-yum方式安装，
-使用yum安装postgresql
+## 5.1 yum方式安装，
+### 5.1.1 使用yum安装postgresql 源
+```
 rpm -ivh  http://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e//epel-release-7-11.noarch.rpm
-安装PostGIS
+```
+### 5.1.2 安装PostGIS
+```
 yum install postgis
 yum install postgis2_95
-源码编译安装
+```
+## 5.2 源码编译安装
 
 # 参考资料
 * [PostgreSQL 下载链接](https://www.postgresql.org/download/)
