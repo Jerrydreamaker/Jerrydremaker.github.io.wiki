@@ -1,25 +1,29 @@
-PostgreSQL集群搭建和PostGIS安装
-1、Postgres-XL9.5集群安装与配置
-1.1 环境准备
+# 1. Postgres-XL9.5集群安装与配置
+## 1.1 环境准备
 准备3台主机，添加pgxl用户并设置用户密码，下载源码（下载链接），编译安装，配置pgxl用户在三台物理节点之间免密。以下操作1）~5）在所有机器上运行。
-1）机器与服务对应关系
-IP	主机名	安装服务
-192.168.129.100	Master	gtm
-192.168.129.102	Slave01	datanode,coordinator,gtm_proxy
-192.168.129.103	Slave02	datanode,coordinator,gtm_proxy
+### 1.1.1 机器与服务对应关系
 
-2）添加pgxl用户
+|IP|主机名|安装服务|
+|------|------|------|
+|192.168.129.100|Master|gtm|
+|192.168.129.102|Slave01|datanode,coordinator,gtm_proxy|
+|192.168.129.103|Slave02|datanode,coordinator,gtm_proxy|
+
+### 1.1.2 添加pgxl用户
+```
 [root@mdw ~]# useradd pgxl
 [root@mdw ~]# passwd pgxl
-
-3）上传postgres-xl-9.5r1.5.tar.gz到pgxl用户家目录
+```
+### 1.1.3 上传postgres-xl-9.5r1.5.tar.gz到pgxl用户家目录
+```
 [root@mdw pgxl]# ll
 总用量 24496
 -rw-r--r-- 1 root root 25083877 8月  14 10:22 postgres-xl-9.5r1.5.tar.gz
 [root@mdw pgxl]# tar -zxvf postgres-xl-9.5r1.5.tar.gz
 [root@mdw pgxl]# mv postgres-xl-9.5r1.5 postgres
-
-4）编译安装，遇到错误安装相应软件，再重头编译
+```
+1.1.4 编译安装，遇到错误安装相应软件，再重头编译
+```
 [root@mdw pgxl]# cd postgres/
 [root@mdw postgres]# ./configure
 configure: error: readline library not found
@@ -36,37 +40,55 @@ ERROR: `flex' is missing on your system.
 All of Postgres-XL successfully made. Ready to install.
 [root@mdw postgres]# make install
 Postgres-XL installation complete.
-
-5）配置环境变量
+```
+### 1.1.5 配置环境变量
+```
 vim /etc/profile
+```
+```
 export PGXL_HOME=/home/pgxl/postgres
 export PATH=$PATH:$PGXL_HOME/bin
+```
+```
 source /etc/profile
+```
+### 1.1.6 免密
 
-6）免密（略）
-1.2 初始化、配置、启动相应组件
-1）初始化gtm、coordinator、datanode、gtm_proxy，根据机器与服务对应关系，在对应节点上运行。
+## 1.2 初始化、配置、启动相应组件
+### 1.2.1 初始化gtm、coordinator、datanode、gtm_proxy，根据机器与服务对应关系，在对应节点上运行。
+```
 [pgxl@master ~]$ initgtm -Z gtm -D /home/pgxl/postgres/data/gtm
 [pgxl@master ~]$ initgtm -Z gtm -D /home/pgxl/postgres/data/gtm_standby
 [pgxl@slave01 ~]$ initgtm -Z gtm_proxy -D /home/pgxl/postgres/data/gtm_proxy
 [pgxl@slave01 ~]$ initdb -D /home/pgxl/postgres/data/coord --nodename coord1 -E UTF8 --locale=C -U pgxl -W
 [pgxl@slave01 ~]$ initdb -D /home/pgxl/postgres/data/dn --nodename dn1 -E UTF8 --locale=C -U pgxl -W
+```
 注：此处slave02与slave01操作基本相同，唯一区别将’—nodename’从’coord1’改为’coord2’，’dn1’改为’dn2’。
-2） 配置gtm、gtm_standby、coordinator、datanode、gtm_proxy
+### 1.1.2 配置gtm、gtm_standby、coordinator、datanode、gtm_proxy
+```
 [root@master ~]# vim /home/pgxl/postgres/data/gtm/gtm.conf
+```
+```
 nodename = 'gtm'
 listen_addresses = '*'
 port = 6666				
 startup = ACT
+```
+```
 [root@master ~]# vim /home/pgxl/postgres/data/gtm_standby/gtm.conf
 nodename = 'gtm'
+```
+```
 listen_addresses = '*'
 port = 6666				
 startup = STANDBY
 active_host = '192.168.1.147'
 active_port =6666
+```
+```
 [root@slave01 ~]# vim /home/pgxl/postgres/data/coord/postgresql.conf 
-
+```
+```
 # - Connection Settings -
 listen_addresses = '*'
 port = 11921
@@ -74,18 +96,25 @@ max_connections = 100
 # DATA NODES AND CONNECTION POOLING
 #----------------------------------
 pooler_port = 6667 #coord2这个端口改为6668
-max_pool_size = 100
- 
+max_pool_size = 100 
 # GTM CONNECTION
 #--------------------------
 gtm_host = '192.168.1.149'	#等于proxy的ip。
 gtm_port = 16667			#等于proxy的port。
 pgxc_node_name = 'coord1'
+```
+```
 [pgxl@slave01 root]$ vim /home/pgxl/postgres/data/coord/pg_hba.conf
+```
+```
 host   all      all         127.0.0.1/24            trust
 host   all      all          192.168.129.0/24       trust
 host   all      all         0.0.0.0/0               md5
+```
+```
 [pgxl@slave01 root]$ vim /home/pgxl/postgres/data/dn/postgresql.conf 
+```
+```
 CONNECTIONS AND AUTHENTICATION
 #------------------------------------
 listen_addresses = '*' 
@@ -94,8 +123,7 @@ max_connections = 100
 # DATA NODES AND CONNECTION POOLING
 #----------------------------------------------
 pooler_port = 6668 #其他几个配置文件分别改为6668、6667、(同一台机器要使用不同的端口)
-max_pool_size = 100
- 
+max_pool_size = 100 
 # GTM CONNECTION
 #-----------------------------
 gtm_host = '192.168.1.149'	#等于proxy的ip。
@@ -105,20 +133,28 @@ pgxc_node_name = 'dn1'
 host   all      all         127.0.0.1/24            trust
 host   all      all          192.168.129.0/24       trust
 host   all      all         0.0.0.0/0               md5
+```
+```
 [pgxl@slave01 root]$ vim /home/pgxl/postgres/data/gtm_proxy/gtm_proxy.conf
+```
+```
 nodename = 'gtm_proxy1'
 port = 16666
 gtm_host = '192.168.1.147'
 gtm_port = 6666
+```
 注：此处slave02与slave01操作基本相同，唯一区别，coord/postgresql.conf文件内port、pooler_port设置成不同值，且未被占用。pgxc_node_name设置为  ’--namenode’值。dn/postgresql.conf文件内port设置成不同值，且未被占用。pgxc_node_name设置为  ’--namenode’值。gtm_proxy/gtm_proxy.conf的nodename、port设置成不同值。
-3）启动gtm、gtm_proxy、coordinator、datanode
+### 1.2.3 启动gtm、gtm_proxy、coordinator、datanode
+```
 [pgxl@master root]$ gtm_ctl start -Z gtm -D /home/pgxl/postgres/data/gtm
 [pgxl@slave01 dn]$ gtm_ctl start -Z gtm_proxy -D /home/pgxl/postgres/data/gtm_proxy
 [pgxl@master contrib]$ gtm_ctl -Z gtm start -D /home/pgxl/postgres/data/gtm_standby
 [pgxl@slave01 dn]$ pg_ctl restart -Z datanode -D /home/pgxl/postgres/data/dn
 [pgxl@slave01 dn]$pg_ctl restart -Z coordinator -D /home/pgxl/postgres/data/coord
+```
 注：slave02与slave01操作完全相同。
-1.3 集群配置
+## 1.3 集群配置
+```
 [pgxl@mdw bin]$ psql -h 192.168.1.149 -p 11921 -U pgxl postgres
 postgres=# select * from pgxc_node;
 postgres=# create node coord1 with (type=coordinator,host='192.168.1.149', port=11921);
@@ -131,13 +167,15 @@ postgres=# select * from pgxc_node;
 [pgxl@master root]$ gtm_ctl start -Z gtm -D /home/pgxl/postgres/data/gtm
 [pgxl@master ~]$ gtm_ctl promote -Z gtm -D /home/pgxl/postgres/data/gtm
 [pgxl@master~]$ gtm_ctl reconnect -Z gtm_proxy -D /home/pgxl/postgres/data/gtm_proxy  -o "-s 192.168.1.147 -t 6666"
-
-1.4 测试
+```
+## 1.4 测试
+```
 [pgxl@mdw bin]$ psql -h 192.168.1.149 -p 11921 -U pgxl postgres
 postgres=# create table test1(id integer,name varchar(20));
 postgres=# insert into test1(id,name) values(1,'xk');
-2、Postgresql主从流复制部署
-2.1 安装PostgreSQL
+```
+# 2 Postgresql主从流复制部署
+## 2.1 安装PostgreSQL
 点击软件下载链接，选择要安装的系统，这里是安装在Centos7上，PostgreSQL版本是9.5。
 1）安装软件源
 yum install https://download.postgresql.org/pub/repos/yum/9.5/redhat/rhel-x86_64/pgdg-centos95-9.5-2.noarch.rpm
@@ -325,6 +363,8 @@ yum install postgis2_95
 源码编译安装
 
 # 参考资料
+* [PostgreSQL 下载链接](https://www.postgresql.org/download/)
+* [Postgres_XL下载链接](http://files.postgres-xl.org/postgres-xl-9.5r1.5.tar.gz)
 * [Postgres-XL9.5集群安装与配置](http://blog.csdn.net/jacktonny1/article/details/50779568)
 * [Postgres-XL集群部署与管理](http://www.jianshu.com/p/82aaf352b772)
 * [Postgres-XL 添加删除Datanode\coord节点测试](http://61.55.167.156/uid-7270462-id-5765957.html)
