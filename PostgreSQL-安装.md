@@ -323,3 +323,15 @@ rpm -ivh  http://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e//epel-release
 yum install postgis
 yum install postgis2_95
 源码编译安装
+
+# 参考资料
+* [Postgres-XL9.5集群安装与配置](http://blog.csdn.net/jacktonny1/article/details/50779568)
+* [Postgres-XL集群部署与管理](http://www.jianshu.com/p/82aaf352b772)
+* [Postgres-XL 添加删除Datanode\coord节点测试](http://61.55.167.156/uid-7270462-id-5765957.html)
+* [PostgreSQL 数据库集群和PL/Proxy配置安装指南](http://blog.chinaunix.net/uid-7591044-id-1742987.html)
+* [pgpool-II 入门教程](http://www.pgpool.net/docs/latest/tutorial-zh_cn.html#install)
+* [Linux环境PostgreSQL源码编译安装](http://www.cnblogs.com/zhoulf/p/4040768.html)
+* [PostGIS安装](http://www.postgresonline.com/journal/archives/362-An-almost-idiots-guide-to-install-PostgreSQL-9.5,-PostGIS-2.2-and-pgRouting-2.1.0-with-Yum.html#PostGIS)
+* [使用yum 安装自定义安装postgresql和postgis扩展已及phpPgAdmin](http://jiapeng.blog.51cto.com/6706171/1603590/)
+* [PostgreSQL PLProxy 原理与实践](http://wenku.it168.com/d_001343783.shtml)
+* [PostgreSQL分库分表解决方案之citus](http://blog.osdba.net/541.html)
