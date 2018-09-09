@@ -177,68 +177,99 @@ postgres=# insert into test1(id,name) values(1,'xk');
 # 2 Postgresql主从流复制部署
 ## 2.1 安装PostgreSQL
 点击软件下载链接，选择要安装的系统，这里是安装在Centos7上，PostgreSQL版本是9.5。
-1）安装软件源
+### 2.1.1 安装软件源
+```
 yum install https://download.postgresql.org/pub/repos/yum/9.5/redhat/rhel-x86_64/pgdg-centos95-9.5-2.noarch.rpm
-2）安装PostgreSQL客户端
+```
+### 2.1.2 安装PostgreSQL客户端
+```
 yum install postgresql95
-3）安装PostgreSQL服务端
+```
+### 2.1.3 安装PostgreSQL服务端
+```
 yum install postgresql95-server
-4）初始化PostgreSQL
+```
+### 2.1.4 初始化PostgreSQL
+```
 /usr/pgsql-9.5/bin/postgresql95-setup initdb
-5）建立数据库用户
+```
+### 2.1.5 建立数据库用户
+```
 userdel postgres
 useradd postgres
 passwd postgres
-6）修改postgresql.conf文件，listen_address=’*’;
-7）修改pg_hba.conf文件，添加以下一行配置。
+```
+### 2.1.6 修改postgresql.conf文件，listen_address=’*’;
+### 2.1.7 修改pg_hba.conf文件，添加以下一行配置。
+```
 host     all             all          192.168.1.0/24          trust
-8）启动服务
+```
+### 2.1.8启动服务
+```
 pg_ctl start –D /var/lib/pgsql/9.5/data
-9）测试连接，切换到postgres用户下。
+```
+### 2.1.9 测试连接，切换到postgres用户下。
 psql –h 主机ip –p 端口号 –U 用户名
 2.2 主从流复制部署
 本次配置主服务器ip：192.168.1.167，备份服务器ip：192.167.1.147
-1）在主服务器新建用户用来进行主从同步，创建replica用户并赋予登录和复制的权限。
+### 2.2.1 在主服务器新建用户用来进行主从同步，创建replica用户并赋予登录和复制的权限。
 postgres# CREATE ROLE replica login replication encrypted password 'replica'
 
-2）修改pg_hba.conf,允许用户同步。
-host     all             all          192.168.1.0/32          trust   
+### 2.2.2 修改pg_hba.conf,允许用户同步。
+```
 #允许94连接到主服务器
-host   replication      replica       192.168.1.0/32          md5   
+host     all             all          192.168.1.0/32          trust   
 #允许94使用replica用户来复制
-3）修改postgresql.conf
+host   replication      replica       192.168.1.0/32          md5   
+```
+2.2.3 修改postgresql.conf
+```
 listen_addresses = '*'   # 监听所有IP
 wal_level = hot_standby 
 max_wal_senders = 32 # 这个设置了可以最多有几个流复制连接，差不多有几个从，就设置几个wal_keep_segments = 256
 wal_sender_timeout = 60s ＃ 设置流复制主机发送数据的超时时间
 max_connections = 100 # 这个设置要注意下，从库的max_connections必须要大于主库的
-4）重启服务器，并测试从备份服务器是否能够连接到主服务器。
+```
+### 2.2.4 重启服务器，并测试从备份服务器是否能够连接到主服务器。
+```
 pg_ctl restart –D /var/lib/pgsql/9.5/data #主服务器上执行
 psql -h 192.168.1.167 -U postgres #备份服务器执行
-5）将主节点备份到备份节点
-pg_basebackup -h 192.168.1.167  -U replica -D /var/lib/pgsql/9.5/data -X stream -P  
+```
+### 2.2.5 将主节点备份到备份节点
+```
 # 从67拷贝数据到47（基础备份）
-6）修改备份节点配置文件
-a)	配置recovery.conf
+pg_basebackup -h 192.168.1.167  -U replica -D /var/lib/pgsql/9.5/data -X stream -P  
+```
+
+### 2.2.6 修改备份节点配置文件
+#### 2.2.6.1 配置recovery.conf
+```
 cp /usr/pgsql-9.5/share/recovery.conf.sample /var/lib/pgsql/9.5/data/recovery.conf
-b)	配置postgresql.conf
+```
+#### 2.2.6.2 配置postgresql.conf
+```
 wal_level = hot_standby
 max_connections = 1000 ＃ 一般查多于写的应用从库的最大连接数要比较大
 hot_standby = on ＃ 说明这台机器不仅仅是用于数据归档，也用于数据查询
 max_standby_streaming_delay = 30s # 数据流备份的最大延迟时间
 wal_receiver_status_interval = 10s # 多久向主报告一次从的状态，当然从每次数据复制都会向主报告状态，这里只是设置最长的间隔时间
 hot_standby_feedback = on # 如果有错误的数据复制，是否向主进行反馈
-7）重启备份服务器
+```
+### 2.2.7 重启备份服务器
+```
 pg_ctl restart –D /var/lib/pgsql/9.5/data 
-2.3 验证是否部署成功
-1）在主节点上执行
+```
+## 2.3 验证是否部署成功
+### 2.3.1在主节点上执行
+```
 postgres=# select client_addr,sync_state from pg_stat_replication;
   client_addr  | sync_state 
 ---------------+------------
  192.168.1.147 | async
 (1 行记录)
+``
+2.3.2 ps aux | grep postgres查看wal进行，主服务器上描述是sender，备份服务器上描述是reciver，说明备份复制部署成功。
 
-2）ps aux | grep postgres查看wal进行，主服务器上描述是sender，备份服务器上描述是reciver，说明备份复制部署成功。
 3、PGPool-ii安装和配置
 3.1 安装
 （1）	下载源代码
