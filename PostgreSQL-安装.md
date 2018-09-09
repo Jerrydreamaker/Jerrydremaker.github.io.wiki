@@ -22,7 +22,7 @@
 [root@mdw pgxl]# tar -zxvf postgres-xl-9.5r1.5.tar.gz
 [root@mdw pgxl]# mv postgres-xl-9.5r1.5 postgres
 ```
-1.1.4 编译安装，遇到错误安装相应软件，再重头编译
+### 1.1.4 编译安装，遇到错误安装相应软件，再重头编译
 ```
 [root@mdw pgxl]# cd postgres/
 [root@mdw postgres]# ./configure
@@ -222,7 +222,7 @@ host     all             all          192.168.1.0/32          trust
 #允许94使用replica用户来复制
 host   replication      replica       192.168.1.0/32          md5   
 ```
-2.2.3 修改postgresql.conf
+### 2.2.3 修改postgresql.conf
 ```
 listen_addresses = '*'   # 监听所有IP
 wal_level = hot_standby 
@@ -268,7 +268,7 @@ postgres=# select client_addr,sync_state from pg_stat_replication;
  192.168.1.147 | async
 (1 行记录)
 ``
-2.3.2 ps aux | grep postgres查看wal进行，主服务器上描述是sender，备份服务器上描述是reciver，说明备份复制部署成功。
+### 2.3.2 ps aux | grep postgres查看wal进行，主服务器上描述是sender，备份服务器上描述是reciver，说明备份复制部署成功。
 
 3、PGPool-ii安装和配置
 3.1 安装
