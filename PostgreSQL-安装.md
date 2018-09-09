@@ -270,53 +270,68 @@ postgres=# select client_addr,sync_state from pg_stat_replication;
 ```
 ### 2.3.2 ps aux | grep postgres查看wal进行，主服务器上描述是sender，备份服务器上描述是reciver，说明备份复制部署成功。
 
-3、PGPool-ii安装和配置
-3.1 安装
-（1）	下载源代码
+# 3. PGPool-ii安装和配置
+## 3.1 安装
+### 3.1.1 下载源代码
 首先去官网下载最新的源码，本次安装的系统是centos7.0，软件版本是3.6.5。
-（2）	解压源码
+### 3.1.2 解压源码
+```
 tar –zxvf pgpool-ii-3.6.5.tar.gz
-（3）	编译安装
+```
+### 3.1.3 编译安装
+```
 ./configure –prefix=/usr/lib/pgpool
 make & make install
-在执行过程中遇到提示缺少libpq，安装postgresql-devel即可解决。
-（4）	配置HOME路径
+# 在执行过程中遇到提示缺少libpq，安装postgresql-devel即可解决。
+```
+
+### 3.1.4 配置HOME路径
 在/etc/profile中添加环境变量
-3.2	配置
-1）复制配置文件
+## 3.2 配置
+### 3.2.1 复制配置文件
+```
 cd /usr/lib/pgpool/etc
 cp pcp.conf.example pcp.conf
 cp pgpool.conf-stream.example pgpool.conf
 cp pool_hba.conf.example pool_hba.conf
-
-2）修改pool_hba.conf
+```
+### 3.2.2 修改pool_hba.conf
+```
 # "local" is for Unix domain socket connections only
 local   all         all                            trust
 # IPv4 local connections:
 host    all         all         0.0.0.0/0          trust
 host    all         all         0/0               trust
-3）修改pcp.conf
+```
+### 3.2.3 使用pg_md5生成配置的用户名密码
+```
+[postgres@etc~]$ pg_md5 nariadmin
+```
+```
+6b07583ba8af8e03043a1163147faf6a
+```
+### 3.2.4 修改pcp.conf
+```
 [postgres@master ~]$ cd /opt/pgpool/etc
 [postgres@etc~]$ cp pcp.conf.sample pcp.conf
-# 使用pg_md5生成配置的用户名密码
-[postgres@etc~]$ pg_md5 nariadmin
-6b07583ba8af8e03043a1163147faf6a
-#pcp.conf是pgpool管理器自己的用户名和密码，用于管理集群。
 [postgres@etc~]$ vim pcp.conf
-#编辑内容如下
+```
+```
 postgres:6b07583ba8af8e03043a1163147faf6a
-#保存退出！
-#在pgpool中添加pg数据库的用户名和密码
+```
+### 3.2.5 在pgpool中添加pg数据库的用户名和密码
+```
 [postgres@etc~]$ pg_md5 -p -m -u postgres pool_passwd
-#数据库登录用户是postgres,这里输入登录密码，不能出错
+#数据库登录用户是postgres,这里输入登录密码.
 #输入密码后，在pgpool/etc目录下会生成一个pool_passwd文件
-4）修改pgpool.conf
+```
+### 3.2.6 修改pgpool.conf
+```
 # CONNECTIONS
 listen_addresses = '*'
 port = 9999
 pcp_listen_addresses = '*'
 pcp_port = 9898
-
 # - Backend Connection Settings -
 
 backend_hostname0 = 'master'
@@ -342,36 +357,48 @@ replication_mode = off
 load_balance_mode = on
 master_slave_mode = on
 master_slave_sub_mode = 'stream'
-5）新建pid文件夹
+```
+3.2.7 新建pid文件夹
+```
 mkdir /var/run/pgpool
 chown postgres /var/run/pgpool
-3.3 启动和测试
-1）启动和停止服务
+```
+## 3.3 启动和测试
+### 3.3.1 启动和停止服务
 一般直接输入pgpool就可启动，但是看不到日志所在，所以手动指定日志文件
 pgpool -n -d >/tmp/pgpool.log 2>&1 &
 启动后可以在/tmp/pgpool.log中查看日志，检查是否正常运行。
-停止命令：pgpool stop
-2）测试，pgpool的默认端口号是9999，通过psql –p 9999可以进行访问，进入后输入命令可以通过‘show pool_nodes;’命令查看集群状况，两个节点都为up状态并且选举出primary节点。试着插入数据，可以同步到两个节点，说明搭建成功。
-4、PL/Proxy安装
-1）在P1, D1,D2上使用yum安装postgresql，并创建URTCluster数据库
-2）在P1上使用yum安装plproxy
-3）创建plproxy
+停止命令：`pgpool stop`
+### 3.3.2 测试
+pgpool的默认端口号是9999，通过psql –p 9999可以进行访问，进入后输入命令可以通过‘show pool_nodes;’命令查看集群状况，两个节点都为up状态并且选举出primary节点。试着插入数据，可以同步到两个节点，说明搭建成功。
+# 4. PL/Proxy安装
+## 4.1 在P1, D1,D2上使用yum安装postgresql，并创建URTCluster数据库
+## 4.2 在P1上使用yum安装plproxy
+## 4.3 创建plproxy
 psql –f /home/y/pgsql/share/contrib/plproxy.sql URTCluster
-4） 在P1, D1,D2上安装plpgsql
-5）在P1上初始化设置
+## 4.4 在P1, D1,D2上安装plpgsql
+## 4.5 在P1上初始化设置
+```
 psql -f URTClusterInit.sql -d URTCluster -h 192.168.1.147
-6） 在D1，D2节点上创建一张表users
+```
+## 4.6 在D1，D2节点上创建一张表users
+```
 CREATE TABLE users (
 username text,
 email text
 );
-7）在D1,D2节点上创建一个插入函数,把函数保存在 URTClusterNodesInit_1.sql文件里，并执行
+```
+## 4.7 在D1,D2节点上创建一个插入函数,把函数保存在 URTClusterNodesInit_1.sql文件里，并执行
+```
 psql -f URTClusterNodesInit_1.sql -h 192.168.1.149 -d URTCluster
 psql -f URTClusterNodesInit_1.sql -h 192.168.1.167 -d URTCluster
-8）在plproxy 节点上创建一个同名的插入函数和一个查询函数，用于进行集群检索
-，把函数保存在 URTClusterProxyExec_1.sql文件里，并执行
-    psql -f URTClusterProxyExec_1.sql -h 192.168.1.147 -d URTCluster
-9）在P1上测试结果
+```
+## 4.8 在plproxy 节点上创建一个同名的插入函数和一个查询函数，用于进行集群检索，把函数保存在 URTClusterProxyExec_1.sql文件里，并执行
+```
+psql -f URTClusterProxyExec_1.sql -h 192.168.1.147 -d URTCluster
+```
+## 4.9 在P1上测试结果
+```
 sudo -u postgres /home/y/pgsql/bin/psql -d URTCluster
 SELECT insert_user(’Sven’,’sven@somewhere.com’);
 #被保存到D2， 可以用select hashtext(’Sven’) & 1验证，被hash到 partition 1
@@ -382,7 +409,7 @@ SELECT insert_user(’Steve’,’steve@somewhere.cm’);
 SELECT get_user_email(’Sven’);
 SELECT get_user_email(’Marko’);
 SELECT get_user_email(’Steve’);
-
+```
 # 5. PostGIS安装
 PostGIS有两种安装方式，yum方式和源码编译。其中pgpool两种方式皆可，PostgreSQL_XL集群使用源码安装。
 ## 5.1 yum方式安装，
