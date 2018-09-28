@@ -18,3 +18,4 @@
 </property> 
 ```
 ![Active ResourceManager.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Active%20ResourceManager.PNG)
+# 参考资料
