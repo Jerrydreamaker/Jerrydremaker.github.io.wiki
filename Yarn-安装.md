@@ -19,3 +19,4 @@
 ```
 ![Active ResourceManager.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Active%20ResourceManager.PNG)
 # 参考资料
+* [yarn-site.xml.ha](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/yarn-site.xml.ha)
