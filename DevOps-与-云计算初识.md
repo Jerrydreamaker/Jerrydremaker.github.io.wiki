@@ -21,8 +21,9 @@
 * Pay For Use Of Cloud
 ## 1.3 什么是 DevOps
 * DevOps=Development+Operations
-* 急速的迭代和快速的用户反馈
+* 快速的迭代和快速的用户反馈
 ## 1.4 DevOps 生命周期
+![DevOps 的生命周期.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/DevOps%20的生命周期.PNG)
 # 2. 阿里云服务简介
 # 3. 在阿里云上以 DevOps 简单实现网站搭建
 ## 3.1 基本业务代码实现
