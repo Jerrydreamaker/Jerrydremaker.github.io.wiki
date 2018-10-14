@@ -16,16 +16,86 @@
 * 查看 image
 ```
 docker image ls 
+docker images
 ```
 * 从 DockerFile 获取 Image
-
-![从 DockerFile 获取 Image.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/从%20DockerFile%20获取%20Image.PNG)
+```
+# 安装编译工具
+yum install gcc glibc-static
+# 编写代码
+vim hello.c
+# 编译代码
+gcc -static hello.c -o hello
+# 编写 Dockerfile
+vim Dockerfile
+# 制作镜像
+docker build -t wlj/hello-world .
+# 运行镜像
+```
+代码
+```
+#include <stdio.h>
+int main(){
+        printf("hello docker\n");
+}
+```
+Dockerfile
+```
+# 无基础镜像
+FROM scratch
+# 将 hello 可执行文件添加到 / 目录
+ADD hello /
+# 运行 / 目录下 hello 命令
+CMD ["/hello"]　
+```
 * 从 Registry 拉取 Image
 ```
 docker pull ubuntu
 ```
 默认从 [docker hub](https://hub.docker.com) 上拉取 Image
-#### 1.2.1.2 Registry 
+* 删除镜像
+```
+docker image rm ${id}
+docker rmi ${id} 
+```
+#### 1.2.1.2 Container
+![Container.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Container.PNG)
+* 通过 image 创建
+* 在 image layer 的基础上增加了一层 container layer(可读写)
+* 类比面向对象：类和实例
+* image 负责 app 的存储和分发，container 负责运行 app
+##### 1.2.1.2.1 常用命令
+* 查看当前正在执行 container
+```
+docker container ls 
+docker ps
+```
+* 查看所有的 container
+```
+docker container ls -a
+docker ps -a 
+```
+* 创建 container
+```
+docker run hello
+```
+* 创建交互式 container
+```
+docker run -it ubuntu
+```
+* 退出 container
+```
+exit
+```
+* 删除 container
+```
+docker container rm ${id}
+```
+* 批量删除 container
+```
+docker rm $(docker container ls -aq)
+```
+#### 1.2.1.3 Registry 
 镜像仓库
 ### 1.2.2 底层技术
 * NameSpaces:做隔离 pid,net,ipc,mnt,uts。
