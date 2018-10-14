@@ -29,7 +29,7 @@ gcc -static hello.c -o hello
 # 编写 Dockerfile
 vim Dockerfile
 # 制作镜像
-docker build -t wlj/hello-world .
+docker [image] build -t wlj/hello-world .
 # 运行镜像
 ```
 代码
@@ -48,11 +48,30 @@ ADD hello /
 # 运行 / 目录下 hello 命令
 CMD ["/hello"]　
 ```
+```
+FROM centos
+run yum install -y vim
+```
 * 从 Registry 拉取 Image
 ```
 docker pull ubuntu
 ```
 默认从 [docker hub](https://hub.docker.com) 上拉取 Image
+* 根据 container 构建 image
+# 制作 container
+```
+[root@node12 hello-world]# docker run -it centos
+[root@47299fe75b83 /]# yum install vim
+[root@47299fe75b83 /]# exit
+[root@node12 hello-world]# docker container ls
+[root@node12 hello-world]# docker commit serene_keldysh wlj/centos-vim
+docker images
+docker history 237f9ea41f40
+```
+
+```
+docker [container] commit 
+```
 * 删除镜像
 ```
 docker image rm ${id}
@@ -94,6 +113,7 @@ docker container rm ${id}
 * 批量删除 container
 ```
 docker rm $(docker container ls -aq)
+docker rm $(docker container ls -f "STATUS=exited" -q)
 ```
 #### 1.2.1.3 Registry 
 镜像仓库
