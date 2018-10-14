@@ -37,6 +37,5 @@ docker run hello-world
 # 2. 离线安装
 ## 2.1 下载 rpm 包
 [下载链接](https://download.docker.com/linux/centos/7/x86_64/stable/Packages/)
-## 
 # 参考资料
 * [官方文档](https://docs.docker.com/install/linux/docker-ce/centos/)
