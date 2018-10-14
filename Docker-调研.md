@@ -115,6 +115,51 @@ docker container rm ${id}
 docker rm $(docker container ls -aq)
 docker rm $(docker container ls -f "STATUS=exited" -q)
 ```
+#### 1.2.1.3 Dockerfile 
+##### 1.2.1.3.1 语法
+* FROM
+```
+FROM scratch
+FROM centos
+FROM ubuntu:14.04
+```
+* LABEL
+```
+LABEL maintianer:"wlj"
+LABEL version="1.0"
+description=""
+```
+* RUN
+```
+# 执行命令并创建新的 image layer
+RUN yum ......
+RUN /bin/bash -c ''
+```
+* WORKDIR
+```
+# 指定虚拟机的工作目录,相当于 RUN cd,自动创建不存在的目录。
+```
+* ADD and COPY
+```
+# 将本地文件上传到 image,ADD 同时解压文件
+add srcFile/srcDic desDic
+```
+* ENV 
+```
+# 设置环境变量
+ENV JAVA_HOME /usr/lib/java
+```
+* VOLUMN and EXPOSE
+```
+# 存储和网络
+```
+* CMD and ENTRYPOINT
+```
+# CMD 设置容器启动后默认执行的命令和参数
+# 如过 docker run 指定了其他命令，CMD 命令会被忽略
+# 如果定义了多个 CMD,只有最后一个会被执行
+# ENTRYPOINT 设置容器启动时运行的命令
+```
 #### 1.2.1.3 Registry 
 镜像仓库
 ### 1.2.2 底层技术
