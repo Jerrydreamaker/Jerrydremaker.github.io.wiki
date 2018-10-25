@@ -1,0 +1,2 @@
+![JVM 内存结构.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/JVM%20内存结构.PNG)
+![gc 输出结果.PNG](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/gc%20%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C.PNG)
