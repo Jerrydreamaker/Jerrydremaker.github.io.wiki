@@ -1,0 +1,1 @@
+[nginx.conf](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/nginx.conf)
