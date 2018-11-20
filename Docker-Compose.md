@@ -32,4 +32,7 @@ docker-compose stop
 docker-compose up [-d] 后台执行
 # 停止并删除
 docker-compose down 
+# 查看 container 使用的 image
+docker-compose images
+docker-compose exec <service> bash
 ```
