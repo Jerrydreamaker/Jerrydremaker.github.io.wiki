@@ -29,7 +29,7 @@ docker-compose start
 # 停止
 docker-compose stop
 # 创建并启动
-docker-compose up
+docker-compose up [-d] 后台执行
 # 停止并删除
 docker-compose down 
 ```
