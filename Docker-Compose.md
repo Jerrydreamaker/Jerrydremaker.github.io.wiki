@@ -5,4 +5,31 @@
 * 要管理多个 container。(启动停止删除)
 # 介绍
 Docker Compose 通过一个 yml 文件定义多容器的 docker 应用，通过一条命令就可以根据 yml 文件的定义去创建或管理这些容器。
-批处理
+版本：3.1
+# 使用 docker-compose.yml
+* Services
+代表一个 container,Service 的启动类似于 docker run,可以指定 network 和 volumn。 
+* Networks
+* Volumes
+# 安装
+## 下载
+```
+curl -L "https://github.com/docker/compose/releases/download/1.23.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+```
+## 赋予可执行权限
+```
+chmod +x usr/local/bin/docker-compose
+```
+# 使用
+```
+# 查看
+docker-compose ps
+# 启动
+docker-compose start
+# 停止
+docker-compose stop
+# 创建并启动
+docker-compose up
+# 停止并删除
+docker-compose down 
+```
