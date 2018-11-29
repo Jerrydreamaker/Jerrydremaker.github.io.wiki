@@ -28,3 +28,5 @@ lrwxrwxrwx.   1 root root           9 Sep 19 09:02 python2 -> python2.7
 ```
 pip3 install -U tensorflow  --ignore-installed six 
 ```
+# 参考资料
+* [TensorFlowOnSpark爬坑之旅](https://www.jianshu.com/p/001995404b5a)
