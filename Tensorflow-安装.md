@@ -26,5 +26,5 @@ lrwxrwxrwx.   1 root root           9 Sep 19 09:02 python2 -> python2.7
 ```
 ## 安装 tensorflow
 ```
-pip install -U tensorflow  --ignore-installed six 
+pip3 install -U tensorflow  --ignore-installed six 
 ```
