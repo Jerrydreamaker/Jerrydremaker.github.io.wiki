@@ -65,3 +65,22 @@ Spring 的上下文层级
 		return "course_overview";
 	}
 ```
+# 绑定
+将请求中的字段按照名字匹配的原则填入模型对象
+# Json
+和 Html 模型数据的不同表现形式。
+* xml 文件
+* pom
+```
+@RequestMapping(value="/{courseId}",method=RequestMethod.GET)
+	public @ResponseBody Course getCourseInJson(@PathVariable Integer courseId){
+		return  courseService.getCoursebyId(courseId);
+	}
+	
+	
+	@RequestMapping(value="/jsontype/{courseId}",method=RequestMethod.GET)
+	public  ResponseEntity<Course> getCourseInJson2(@PathVariable Integer courseId){
+		Course course =   courseService.getCoursebyId(courseId);		
+		return new ResponseEntity<Course>(course, HttpStatus.OK);
+	}
+```
