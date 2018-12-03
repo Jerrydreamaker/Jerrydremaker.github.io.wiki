@@ -14,6 +14,7 @@
 * HandlerExecutionChain:依次执行 preHandler()、Controller method、postHandler（）、afterCompletion() 方法。
 * ModelAndView:
 * ViewResoler:告诉 DispatcherServelt 需要用哪个视图进行呈现。
+# 配置文件
 web.xml 中需配置内容。
 * DispatcherServelt
 参数： contextConfigLocation:/WEB-INF/ Spring 配置文件位置。
@@ -29,4 +30,15 @@ Spring 的上下文层级
 
 * 可配置多个 DispatcherServelt（对应一个拦截。）
 * Spring 上下文处理 Service。
- 
+# Controller
+```
+@RequestMapping("/view2/{courseId}")
+	public String viewCourse2(@PathVariable("courseId") Integer courseId,
+			Map<String, Object> model) {
+		
+		log.debug("In viewCourse2, courseId = {}", courseId);
+		Course course = courseService.getCoursebyId(courseId);
+		model.put("course",course);
+		return "course_overview";
+	}
+```
