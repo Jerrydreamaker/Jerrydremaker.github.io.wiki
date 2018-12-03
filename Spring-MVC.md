@@ -18,7 +18,10 @@ web.xml 中需配置内容。
 * DispatcherServelt
 参数： contextConfigLocation:/WEB-INF/ Spring 配置文件位置。
 Spring 配置文件内容
-[https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/web.xml](web.xml)
+
+* [https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/web.xml](web.xml)
+* [applicationContext.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/applicationContext.xml)
+* [mvc-dispatcher-servlet.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/mvc-dispatcher-servlet.xml)
 * <context annotation /> 激活注解使用功能。
 * Controller 位置。
 * 启动基于注解的 HandlerMapping。
