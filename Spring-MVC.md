@@ -17,14 +17,16 @@
 web.xml 中需配置内容。
 * DispatcherServelt
 参数： contextConfigLocation:/WEB-INF/ Spring 配置文件位置。
-Spring 配置文件内容
-
+Spring 的上下文层级
+![Spring MVC 的上下文层级](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Spring%20MVC%20%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%E7%BA%A7.png)
 * [https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/web.xml](web.xml)
 * [applicationContext.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/applicationContext.xml)
-* [mvc-dispatcher-servlet.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/mvc-dispatcher-servlet.xml)
+* [mvc-dispatcherd-servlet.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/mvc-dispatcher-servlet.xml)
 * <context annotation /> 激活注解使用功能。
 * Controller 位置。
 * 启动基于注解的 HandlerMapping。
 * 配置 ViewResoler。
 
+* 可配置多个 DispatcherServelt（对应一个拦截。）
+* Spring 上下文处理 Service。
  
