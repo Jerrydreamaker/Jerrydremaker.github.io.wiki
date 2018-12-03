@@ -1,15 +1,14 @@
 # 1. 前端控制器
 ![MVC 架构图](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/WechatIMG13.jpeg)
-根据请求，被前端控制器捕获（DispatcherServelt） 捕获，前端控制器根据 web.xml 文件对配置请求进行解析，
 * View
 * Model 数据类
-* 控制器：调用业务逻辑产生合适的 Model 数据。将数据传给视图层呈现（用户实现？）
+* Controller：调用业务逻辑产生合适的 Model 数据。将数据传给视图层沉陷。
 # Spring MVC 的基本概念
-* DispatcherServelt：实现该接口，并重写 afterCompletion（）、postHandler(ModelAndView model)或preHandler(HttpServletRequest request,HttpServletResponse response,Object handler,Exeception ex) 方法。
+* DispatcherServelt：前端控制器捕获（DispatcherServelt），前端控制器根据 web.xml 文件对配置请求进行解析，
 * Controller
 * Handler：Controller 实际，接口。 
 * HandlerAdapter:适配器模式，将不同类型的 Hander 适配成 DispatcherServlet 可以使用的 Handler。
-* HandlerInterceptor:实现该接口，并重写 after（）、postHandler()或preHandler() 方法。
+* HandlerInterceptor:实现该接口，并重写 afterCompletion（）、postHandler(ModelAndView model)或preHandler(HttpServletRequest request,HttpServletResponse response,Object handler,Exeception ex) 方法。
 * HandlerMapping:帮助 DispatcherServelt 找到合适的 Handler(Controller),工作完成之后返回给 DispatcherServelt 一个 HandlerAdapter，包括某个具体的 Controller 示例，和 Controller 需要被包裹的 HandlerInterceptor。
 * HandlerExecutionChain:依次执行 preHandler()、Controller method、postHandler（）、afterCompletion() 方法。
 * ModelAndView:
