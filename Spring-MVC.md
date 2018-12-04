@@ -1,11 +1,10 @@
 # 1. 前端控制器
 ![MVC 架构图](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/WechatIMG13.jpeg)
+# Spring MVC 的基本概念
 * View
 * Model 数据类
-* Controller：调用业务逻辑产生合适的 Model 数据。将数据传给视图层沉陷。
-# Spring MVC 的基本概念
 * DispatcherServelt：前端控制器捕获（DispatcherServelt），前端控制器根据 web.xml 文件对配置请求进行解析，
-* Controller
+* Controller:调用业务逻辑产生合适的 Model 数据。将数据传给视图层呈现。
 * Handler：Controller 实际，接口。 
 * HandlerAdapter:适配器模式，将不同类型的 Hander 适配成 DispatcherServlet 可以使用的 Handler。
 * HandlerInterceptor:实现该接口，并重写 afterCompletion（）、postHandler(ModelAndView model)或preHandler(HttpServletRequest request,HttpServletResponse response,Object handler,Exeception ex) 方法。
