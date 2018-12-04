@@ -1,4 +1,4 @@
-# Spring MVC 的基本概念
+# 1. Spring MVC 的基本概念
 ![MVC 架构图](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/WechatIMG13.jpeg)
 * DispatcherServelt(前端控制器):捕获 Http 请求，根据 web.xml 调用 HandlerMapping 根据请求 URL 寻找合适的 Handler ， 文件对配置请求进行解析，
 * Controller：调用业务逻辑产生合适的 Model 数据，将数据传给视图层呈现。
@@ -9,14 +9,20 @@
 * HandlerExecutionChain:依次执行 preHandler()、Controller method、postHandler（）、afterCompletion() 方法。
 * ModelAndView:
 * ViewResoler:告诉 DispatcherServelt 需要用哪个视图进行呈现。
-# Spring 的上下文层级
+# 2. Spring 的上下文层级
 ![Spring MVC 的上下文层级](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Spring%20MVC%20%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%E7%BA%A7.png)
-web.xml 中需配置内容。
- contextConfigLocation:/WEB-INF/ Spring 配置文件位置。可配置多个 DispatcherServelt，配置 ViewResoler，Spring 上下文处理 Service。
+## 2.1 web.xml 中需配置内容
+* 上下文
+* 多个 DispatcherServelt
 * [web.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/web.xml)
+## 2.2 应用上下文配置文件
+* Spring 上下文处理 Service、Dao。
 * [applicationContext.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/applicationContext.xml)
+## 2.3 DispatcherServelt 配置文件
+* 配置 Controller
+* 配置 ViewResoler
 * [mvc-dispatcherd-servlet.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/mvc-dispatcher-servlet.xml)
-# Controller
+# 3. Controller
 ```
         //本方法将处理 /courses/view?courseId=123 形式的URL
         @RequestMapping("/view2/{courseId}")
@@ -52,11 +58,10 @@ web.xml 中需配置内容。
 	}
 ```
 # 绑定
-将请求中的字段按照名字匹配的原则填入模型对象
-# Json
-和 Html 模型数据的不同表现形式。
+将请求中的字段按照名字匹配的原则填入模型对象。
+# Json 和 Html 是模型数据的不同表现形式。
 ```
-@RequestMapping(value="/{courseId}",method=RequestMethod.GET)
+        @RequestMapping(value="/{courseId}",method=RequestMethod.GET)
 	public @ResponseBody Course getCourseInJson(@PathVariable Integer courseId){
 		return  courseService.getCoursebyId(courseId);
 	}
@@ -66,7 +71,10 @@ web.xml 中需配置内容。
 	public  ResponseEntity<Course> getCourseInJson2(@PathVariable Integer courseId){
 		Course course =   courseService.getCoursebyId(courseId);		
 		return new ResponseEntity<Course>(course, HttpStatus.OK);
-	}
-```
 
-Response RequestBody
+```
+# 4. 注解
+|注解|功能|
+|------|------|
+|ResponseBody|将返回值封装成 Json。|
+|RequestBody|将请求体中的JSON字符串绑定到相应的入参上。|
