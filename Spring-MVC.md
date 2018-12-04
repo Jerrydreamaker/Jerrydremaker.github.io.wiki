@@ -12,17 +12,10 @@
 # Spring 的上下文层级
 ![Spring MVC 的上下文层级](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Spring%20MVC%20%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%E7%BA%A7.png)
 web.xml 中需配置内容。
- contextConfigLocation:/WEB-INF/ Spring 配置文件位置。
+ contextConfigLocation:/WEB-INF/ Spring 配置文件位置。可配置多个 DispatcherServelt，配置 ViewResoler，Spring 上下文处理 Service。
 * [web.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/web.xml)
 * [applicationContext.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/applicationContext.xml)
 * [mvc-dispatcherd-servlet.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/mvc-dispatcher-servlet.xml)
-* <context annotation /> 激活注解使用功能。
-* Controller 位置。
-* 启动基于注解的 HandlerMapping。
-* 配置 ViewResoler。
-
-* 可配置多个 DispatcherServelt（对应一个拦截。）
-* Spring 上下文处理 Service。
 # Controller
 ```
         //本方法将处理 /courses/view?courseId=123 形式的URL
@@ -62,8 +55,6 @@ web.xml 中需配置内容。
 将请求中的字段按照名字匹配的原则填入模型对象
 # Json
 和 Html 模型数据的不同表现形式。
-* xml 文件
-* pom
 ```
 @RequestMapping(value="/{courseId}",method=RequestMethod.GET)
 	public @ResponseBody Course getCourseInJson(@PathVariable Integer courseId){
