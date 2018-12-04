@@ -56,11 +56,7 @@
 		
 		return "course_overview";
 	}
-```
-# 绑定
-将请求中的字段按照名字匹配的原则填入模型对象。
-# Json 和 Html 是模型数据的不同表现形式。
-```
+
         @RequestMapping(value="/{courseId}",method=RequestMethod.GET)
 	public @ResponseBody Course getCourseInJson(@PathVariable Integer courseId){
 		return  courseService.getCoursebyId(courseId);
@@ -77,4 +73,6 @@
 |注解|功能|
 |------|------|
 |ResponseBody|将返回值封装成 Json。|
-|RequestBody|将请求体中的JSON字符串绑定到相应的入参上。|
+|RequestBody|将请求体中的JSON字符串绑定到同名的入参或入参的成员变量上。|
+# 参考资料
+* [Spring mvc Controller间跳转/重定向/传参](https://blog.csdn.net/weiyangdong/article/details/79088368)
