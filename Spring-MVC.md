@@ -9,13 +9,10 @@
 * HandlerExecutionChain:依次执行 preHandler()、Controller method、postHandler（）、afterCompletion() 方法。
 * ModelAndView:
 * ViewResoler:告诉 DispatcherServelt 需要用哪个视图进行呈现。
-# 配置文件
-web.xml 中需配置内容。
-
-参数： contextConfigLocation:/WEB-INF/ Spring 配置文件位置。
 # Spring 的上下文层级
 ![Spring MVC 的上下文层级](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Spring%20MVC%20%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%E7%BA%A7.png)
-DispatcherServelt
+web.xml 中需配置内容。
+ contextConfigLocation:/WEB-INF/ Spring 配置文件位置。
 * [web.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/web.xml)
 * [applicationContext.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/applicationContext.xml)
 * [mvc-dispatcherd-servlet.xml](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/mvc-dispatcher-servlet.xml)
