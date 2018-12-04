@@ -7,7 +7,7 @@
 * HandlerMapping:帮助 DispatcherServelt 找到合适的 Handler(Controller),工作完成之后返回给 DispatcherServelt 一个 HandlerAdapter，包括某个具体的 Controller 示例，和 Controller 需要被包裹的 HandlerInterceptor。
 * HandlerExecutionChain:依次执行 preHandler()、Controller method、postHandler（）、afterCompletion() 方法。
 * ModelAndView: Controller 返回值类型为 ModelAndView 或 String(View 的路径)。
-* ViewResoler:告诉 DispatcherServelt 需要用哪个视图进行呈现。
+* ViewResoler(视图解析器):告诉 DispatcherServelt 需要用哪个视图进行呈现。
 # 2. Spring 的上下文层级
 ![Spring MVC 的上下文层级](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Spring%20MVC%20%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%E7%BA%A7.png)
 ## 2.1 web.xml 中需配置内容
@@ -73,6 +73,15 @@
 |------|------|
 |ResponseBody|将返回值封装成 Json。|
 |RequestBody|将请求体中的JSON字符串绑定到同名的入参或入参的成员变量上。|
+# 5. 集成 JPA
+* 添加依赖。
+* 添加 db.properties 文件。
+* 使用 applicationContext.xml 加载数据源配置。
+* 配置 JPA 的 EntityManagerFactory。
+* 配置 JPA 的注解和基于注解的事务操作。
+* 加入 SpringData。
+* 继承 JpaRepository 接口。 
 # 参考资料
 * [Spring mvc Controller间跳转/重定向/传参](https://blog.csdn.net/weiyangdong/article/details/79088368)
 * [在SpringMVC中使用HandlerInterceptor来实现拦截器功能](https://www.cnblogs.com/gudi/p/7889270.html)
+* [Spring、SpringMVC、SpringData + JPA 整合详解](https://www.cnblogs.com/crawl/p/7759874.html)
