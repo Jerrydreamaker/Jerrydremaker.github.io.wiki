@@ -1,13 +1,12 @@
 # 1. Spring MVC 的基本概念
 ![MVC 架构图](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/WechatIMG13.jpeg)
-* DispatcherServelt(前端控制器):捕获 Http 请求，根据 web.xml 调用 HandlerMapping 根据请求 URL 寻找合适的 Handler ， 文件对配置请求进行解析，
-* Controller：调用业务逻辑产生合适的 Model 数据，将数据传给视图层呈现。
-* Handler：Controller 实际，接口。 
+* DispatcherServelt(前端控制器):捕获 Http 请求，根据 servlet.xml 中配置调用 HandlerMapping 根据请求 URL 寻找合适的 Handler。
+* Controller(Handler)：调用业务逻辑产生合适的 Model 数据，将数据传给视图层呈现或调用其他的 Controller 。 
 * HandlerAdapter:适配器模式，将不同类型的 Hander 适配成 DispatcherServlet 可以使用的 Handler。
-* HandlerInterceptor:实现该接口，并重写 afterCompletion（）、postHandler(ModelAndView model)或preHandler(HttpServletRequest request,HttpServletResponse response,Object handler,Exeception ex) 方法。
+* HandlerInterceptor:实现该接口，并重写 afterCompletion（）、postHandler(ModelAndView model)或preHandler(HttpServletRequest request,HttpServletResponse response,Object handler,Exeception ex) 方法,并使用 Configuration 注解注册拦截器。
 * HandlerMapping:帮助 DispatcherServelt 找到合适的 Handler(Controller),工作完成之后返回给 DispatcherServelt 一个 HandlerAdapter，包括某个具体的 Controller 示例，和 Controller 需要被包裹的 HandlerInterceptor。
 * HandlerExecutionChain:依次执行 preHandler()、Controller method、postHandler（）、afterCompletion() 方法。
-* ModelAndView:
+* ModelAndView: Controller 返回值类型为 ModelAndView 或 String(View 的路径)。
 * ViewResoler:告诉 DispatcherServelt 需要用哪个视图进行呈现。
 # 2. Spring 的上下文层级
 ![Spring MVC 的上下文层级](https://github.com/Jerrydreamaker/Jerrydremaker.github.io/blob/master/Spring%20MVC%20%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%E7%BA%A7.png)
@@ -76,3 +75,4 @@
 |RequestBody|将请求体中的JSON字符串绑定到同名的入参或入参的成员变量上。|
 # 参考资料
 * [Spring mvc Controller间跳转/重定向/传参](https://blog.csdn.net/weiyangdong/article/details/79088368)
+* [在SpringMVC中使用HandlerInterceptor来实现拦截器功能](https://www.cnblogs.com/gudi/p/7889270.html)
