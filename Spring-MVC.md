@@ -68,19 +68,30 @@
 		return new ResponseEntity<Course>(course, HttpStatus.OK);
 
 ```
-# 4. 注解
+## 4. 注解
 |注解|功能|
 |------|------|
 |ResponseBody|将返回值封装成 Json。|
 |RequestBody|将请求体中的JSON字符串绑定到同名的入参或入参的成员变量上。|
-# 5. 集成 JPA
+# 5. 集成持久化层框架
+## 5.1 JPA
 * 添加依赖。
 * 添加 db.properties 文件。
 * 使用 applicationContext.xml 加载数据源配置。
 * 配置 JPA 的 EntityManagerFactory。
 * 配置 JPA 的注解和基于注解的事务操作。
 * 加入 SpringData。
+* 添加实体类。
 * 继承 JpaRepository 接口。 
+## 5.2 Hibernate
+* 添加依赖。
+* 添加 db.properties 文件。
+* 使用 applicationContext.xml 加载数据源配置。
+* 配置 session 工厂。
+* 配置 事务管理器。
+* 加入 SpringData。
+* 添加实体类。
+* 创建 Repository 接口。 
 # 参考资料
 * [Spring mvc Controller间跳转/重定向/传参](https://blog.csdn.net/weiyangdong/article/details/79088368)
 * [在SpringMVC中使用HandlerInterceptor来实现拦截器功能](https://www.cnblogs.com/gudi/p/7889270.html)
