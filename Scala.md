@@ -16,5 +16,7 @@ intSeq.map(x=>x+1)
 # filter 函数，元素过滤。
 # filterNot
 # reduce 对元素按指定方法进行累积，函数 2个参数，1个返回值。
+# fold(0) 初始值，在参数基础上累积。
+# foreach: 传入的函数无输出。
 ```
 * Range:Seq 子类
