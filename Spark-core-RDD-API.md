@@ -1,5 +1,6 @@
 # 1. RDD 的创建
 * 从文件系统中，比如本地文件系统或 HDFS 文件,得到 MapPartitionsRDD sc.textFile(path)
+sc.sequenceFile() 加载 HDFS sequenceFile 文件
 * 从一个存在的 RDD 中
 * 从内存中已经存在的序列列表（Seq、List、Array）中,得到 ParallelCollectionRDD sc.parallelize(Seq(1,2,3))
 转为序列列表，collect .glom.cloect
@@ -21,7 +22,20 @@ ShuffleDependency:reduceByKey
 * key-value 结构需要分区，分区对象为 key。
 ## 3.1 实现
 ### 3.1.1 HashPartitioner
-### 3.1.2 RangePartitioner
+* 不支持 Array 类型的 key。
+* 可能导致数据倾斜。
+```
+# 相当于 Reduce 数为 1。
+val counts=wordCount.reduceByKey(new HashPartitioner(2),(x,y)=>x+y)
+wordCount.partitionBy(new HashPartitioner(2))
+```
+### 3.1.2 预分区
+* 对 RDD 预分区能提高性能。
+* 是否保留父 RDD 的分区器。
+### 3.1.3 RangePartitioner
+将可以排序的 key 分到几个大概相等的范围分区内的一个分区中。
+* 不支持不能排序的 Key。
+* 可以解决分区数据倾斜的问题。
 ## 3.1 Transformations
 |方法|功能|
 |------|------|
