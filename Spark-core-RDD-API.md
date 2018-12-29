@@ -24,6 +24,7 @@ ShuffleDependency:reduceByKey
 ### 3.1.1 HashPartitioner
 * 不支持 Array 类型的 key。
 * 可能导致数据倾斜。
+* 分区后的数据不会排序。
 ```
 # 相当于 Reduce 数为 1。
 val counts=wordCount.reduceByKey(new HashPartitioner(2),(x,y)=>x+y)
@@ -36,12 +37,20 @@ wordCount.partitionBy(new HashPartitioner(2))
 将可以排序的 key 分到几个大概相等的范围分区内的一个分区中。
 * 不支持不能排序的 Key。
 * 可以解决分区数据倾斜的问题。
+* 分区后分区之间的数据是有序的。
+### 3.1.3 coalesce
+
 ## 3.1 Transformations
 |方法|功能|
 |------|------|
 |map|接收函数，将函数应用到 RDD 中到每一个元素，返回新的 RDD。|
+|mapPartitionsWithIndex|接收函数，将函数应用到 RDD 中到每一个分区，返回新的 RDD。|
 |flatMap|对每个输入元素，可以输出多个元素。|
 |filter|接收函数，返回只包含满足 filter 函数的元素的新 RDD。|
+|distinct|
+|repartition|
+|coalesce|
+
 ## 3.2 Actions
 |方法|功能|例子|结果|
 |------|------|------|------|
@@ -90,6 +99,9 @@ rdd_inter.foreach(println)
 var rdd_sub=rdd1.subtract(rdd2)
 rdd_sub.foreach(println)
 ```
+# key-value 类型 RDD 操作 API
+## key-value 类型 RDD 生成方法
+* 自定义  
 
 ## 集成 Spark SQL 
 ```
@@ -102,3 +114,9 @@ wordsDataFrame.createOrReplaceTempView("words");
 # 使用 DataFrame 接收查询结果、
 DataFrame wordCountsDataFrame = spark.sql("select word, count(*) as total from words group by word");
 ```
+
+## MapPartitionsRDD
+* 将自定义的函数应用到父亲 RDD 一个分区到输出数据中去。
+* 有且仅有一个窄依赖，即只依赖一个父亲 RDD。
+* 分区器：可以选择是否保留父亲 RDD 的分区器。
+* 计算分区列表：继承父亲 RDD 的分区列表。
