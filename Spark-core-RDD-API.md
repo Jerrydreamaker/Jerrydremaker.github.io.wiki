@@ -65,7 +65,16 @@ wordCount.partitionBy(new HashPartitioner(2))
 |fold|与 reduce 相似，提供 zero value|rdd.flod(0)(_+_)|9|
 |aggregate()||
 |foreach()|遍历 rdd 中的每个元素。|val accum = sc.longAccumulator("My Accumulator");sc.parallelize(Array(1, 2, 3, 4)).foreach(x => accum.add(x));print(accum.value)|10|
-## 3.3 KeyValue 对 RDDS
+## 3.3 KeyValue 对 RDD
+|函数|功能|
+|------|------|
+|combinerByKey||
+|aggregateByKey||
+|reduceByKey||
+|distinct|
+|foldByKey||
+|groupByKey||
+|groupBy|
 ## 3.4 Spark 特性
 |transform|将流转换为 RDD 进行运算。|
 |registerTempTable|将 RDD 注册成临时表。|
