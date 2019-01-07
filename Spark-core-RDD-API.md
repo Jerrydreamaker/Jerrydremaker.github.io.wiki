@@ -12,7 +12,7 @@ makeRDD(Seq(1,2)) parallelize 别名
 * OneToOneDependency:map、filter
 * RangeDependency:union
 * 本地性，一个父分区计算完，子分区计算。失败后计算失败分区。
-* RDD 的一个子分区可以对于父亲 RDD 的多个分区。父亲 RDD 的 Partitioner 相同，并且关联属性是分区键，则不发生 shuffle。
+* RDD 的一个子分区可以对于父亲 RDD 的多个分区。和父亲 RDD 的 Partitioner 相同，并且关联属性是分区键，则不发生 shuffle。
 ## 2.2 宽依赖
 父亲 RDD 的一个分区数据被子 RDD 的多个分区消费。
 ShuffleDependency:reduceByKey
