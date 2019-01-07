@@ -17,6 +17,7 @@ makeRDD(Seq(1,2)) parallelize 别名
 父亲 RDD 的一个分区数据被子 RDD 的多个分区消费。
 ShuffleDependency:reduceByKey
 # 3. Partitioner
+给这个RDD数据进行分区的分区器。
 * 从存储系统创建的 RDD 不需要分区，HDFS 有多少数据块，就有多少分区。
 * 非 key-value 结构没必要分区。
 * key-value 结构需要分区，分区对象为 key。
