@@ -24,24 +24,22 @@
 * 非 key-value 结构没必要分区。
 * key-value 结构需要分区，分区对象为 key。
 ## 3.1 实现
-### 3.1.1 HashPartitioner
-* 不支持 Array 类型的 key。
-* 可能导致数据倾斜。
-* 分区后的数据不会排序。
 ```
-# 相当于 Reduce 数为 1。
 val counts=wordCount.reduceByKey(new HashPartitioner(2),(x,y)=>x+y)
 wordCount.partitionBy(new HashPartitioner(2))
+coalesce
+repartition
 ```
-### 3.1.2 预分区
+## 3.2 预分区
 * 对 RDD 预分区能提高性能。
 * 是否保留父 RDD 的分区器。
-### 3.1.3 RangePartitioner
-将可以排序的 key 分到几个大概相等的范围分区内的一个分区中。
-* 不支持不能排序的 Key。
-* 可以解决分区数据倾斜的问题。
-* 分区后分区之间的数据是有序的。
-### 3.1.3 coalesce
+### 3.3 对比
+|HashPartitioner|RangePartitioner|
+|------|------|
+||将可以排序的 key 分到几个大概相等的范围分区内的一个分区中。|
+|不支持 Array 类型的 key。|不支持不能排序的 Key。|
+|可能导致数据倾斜。|可以解决分区数据倾斜的问题。|
+|分区后的数据不会排序。|分区后分区之间的数据是有序的。|
 
 ## 3.1 Transformations
 |方法|功能|
