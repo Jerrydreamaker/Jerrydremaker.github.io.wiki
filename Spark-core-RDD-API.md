@@ -30,9 +30,9 @@ wordCount.partitionBy(new HashPartitioner(2))
 coalesce
 repartition
 ```
-## 3.2 预分区
+## 3.2 分区优化
 * 对 RDD 预分区能提高性能。
-* 是否保留父 RDD 的分区器。
+* 是否保留父 RDD 的分区器，mapValue、flatMapValue 方法保留父 RDD 的分区器。
 ### 3.3 对比
 |HashPartitioner|RangePartitioner|
 |------|------|
@@ -40,8 +40,8 @@ repartition
 |不支持 Array 类型的 key。|不支持不能排序的 Key。|
 |可能导致数据倾斜。|可以解决分区数据倾斜的问题。|
 |分区后的数据不会排序。|分区后分区之间的数据是有序的。|
-
-## 3.1 Transformations
+# 4. 单类型 RDD 操作 API
+## 4.1 Transformations
 |方法|功能|
 |------|------|
 |map|接收函数，将函数应用到 RDD 中到每一个元素，返回新的 RDD。|
@@ -49,10 +49,8 @@ repartition
 |flatMap|对每个输入元素，可以输出多个元素。|
 |filter|接收函数，返回只包含满足 filter 函数的元素的新 RDD。|
 |distinct|
-|repartition|
-|coalesce|
 
-## 3.2 Actions
+## 4.2 Actions
 |方法|功能|例子|结果|
 |------|------|------|------|
 |collect|返回 RDD 的所有元素。|rdd.collect()|{1,2,3,3}|
@@ -66,16 +64,6 @@ repartition
 |fold|与 reduce 相似，提供 zero value|rdd.flod(0)(_+_)|9|
 |aggregate()||
 |foreach()|遍历 rdd 中的每个元素。|val accum = sc.longAccumulator("My Accumulator");sc.parallelize(Array(1, 2, 3, 4)).foreach(x => accum.add(x));print(accum.value)|10|
-## 3.3 KeyValue 对 RDD
-|函数|功能|
-|------|------|
-|combinerByKey||
-|aggregateByKey||
-|reduceByKey||
-|distinct|
-|foldByKey||
-|groupByKey||
-|groupBy|
 ## 3.4 Spark 特性
 |transform|将流转换为 RDD 进行运算。|
 |registerTempTable|将 RDD 注册成临时表。|
@@ -109,22 +97,19 @@ rdd_inter.foreach(println)
 var rdd_sub=rdd1.subtract(rdd2)
 rdd_sub.foreach(println)
 ```
-# key-value 类型 RDD 操作 API
+# 5. key-value 类型 RDD 操作 API
 ## key-value 类型 RDD 生成方法
 * 自定义  
-
-## 集成 Spark SQL 
-```
-# 获取 SparkSession 对象。
-SparkSession spark = SparkSession.builder().config(rdd.sparkContext().getConf()).getOrCreate();
-# 将 RDD 转为 DataFrame
-DataFrame wordsDataFrame = spark.createDataFrame(rowRDD, JavaRow.class);
-# 根据 DataFrame 创建临时表。
-wordsDataFrame.createOrReplaceTempView("words");
-# 使用 DataFrame 接收查询结果、
-DataFrame wordCountsDataFrame = spark.sql("select word, count(*) as total from words group by word");
-```
-
+## 3.3 KeyValue 对 RDD
+|函数|功能|
+|------|------|
+|combinerByKey||
+|aggregateByKey||
+|reduceByKey||
+|distinct||
+|foldByKey||
+|groupByKey||
+|groupBy||
 ## MapPartitionsRDD
 * 将自定义的函数应用到父亲 RDD 一个分区到输出数据中去。
 * 有且仅有一个窄依赖，即只依赖一个父亲 RDD。
