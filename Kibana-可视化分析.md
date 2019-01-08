@@ -1,6 +1,13 @@
 # 1. Visualize
 ## 1.1 Basic Charts
 ### Area
+#### metrics
+* 纵坐标
+* Aggregation:所有图表都是基于 ES Aggregation 实现。
+#### buckets
+* 横坐标
+* Split Series:单图多系列。
+* Split Buckets:多图。
 ### Heat Map
 ### Horizontal Bar
 ### Line
