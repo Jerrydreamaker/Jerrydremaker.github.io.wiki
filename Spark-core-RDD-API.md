@@ -1,21 +1,23 @@
 # 1. RDD 的创建
-* 从文件系统中，比如本地文件系统或 HDFS 文件,得到 MapPartitionsRDD sc.textFile(path)
-sc.sequenceFile() 加载 HDFS sequenceFile 文件
-* 从一个存在的 RDD 中
-* 从内存中已经存在的序列列表（Seq、List、Array）中,得到 ParallelCollectionRDD sc.parallelize(Seq(1,2,3))
-转为序列列表，collect .glom.cloect
-sc.range 创建 ，得到 MapPartitionsRDD，collect 返回 Array
-makeRDD(Seq(1,2)) parallelize 别名
+|函数|功能|
+|------|------|
+|sc.textFile(path)|从文件系统中，比如本地文件系统或 HDFS 文件,得到 MapPartitions|RDD|
+|sc.sequenceFile()|加载 HDFS sequenceFile 文件|
+|sc.parallelize(Seq(1,2,3))|从内存中已经存在的序列列表（Seq、List、Array）中,得到 ParallelCollectionRDD|
+|rdd.collect rdd.glom.cloect|转为序列列表|
+|sc.range|创建 ，得到 MapPartitionsRDD，collect 返回 Array|
+|makeRDD(Seq(1,2))|parallelize 别名|
 # 2. 依赖
 ## 2.1 窄依赖
-父亲 RDD 的一个分区数据只能被子 RDD 的一个分区消费。
+父亲 RDD 的一个分区数据只能被子 RDD 的一个分区消费,子 RDD 的一个分区可以对应父 RDD 的多个分区。
 * OneToOneDependency:map、filter
 * RangeDependency:union
-* 本地性，一个父分区计算完，子分区计算。失败后计算失败分区。
-* RDD 的一个子分区可以对于父亲 RDD 的多个分区。和父亲 RDD 的 Partitioner 相同，并且关联属性是分区键，则不发生 shuffle。
+* 本地性，一个父分区计算完，子分区计算。
+* 失败后计算失败分区。
+* 和父亲 RDD 的 Partitioner 相同，并且关联属性是分区键，则不发生 shuffle。
 ## 2.2 宽依赖
 父亲 RDD 的一个分区数据被子 RDD 的多个分区消费。
-ShuffleDependency:reduceByKey
+* ShuffleDependency:reduceByKey
 # 3. Partitioner
 给这个RDD数据进行分区的分区器。
 * 从存储系统创建的 RDD 不需要分区，HDFS 有多少数据块，就有多少分区。
