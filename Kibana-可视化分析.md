@@ -6,8 +6,10 @@
 * Aggregation:所有图表都是基于 ES Aggregation 实现。
 #### buckets
 * 横坐标
+* Aggregation:。
 * Split Series:单图多系列。
 * Split Buckets:多图。
+查看查询 Resquest、Response。
 ### Heat Map
 ### Horizontal Bar
 ### Line
