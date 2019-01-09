@@ -10,21 +10,18 @@
 * Aggregation:。
 * Split Series:单图多系列。
 * Split Buckets:多图。
-查看查询 Resquest、Response。
-### Heat Map
-### Horizontal Bar
 ### Line
+同 Area，加 标准差。
 ### Pie
 #### metrics.Split Slices.Aggregation:Count、Sum、Unique Sum
 #### buckets.Split Slices.Aggregation:Histogram(分布)、Date Histogram、Range、Filters(过滤器)、Terms
 ### Vertical Bar
-## 1.2 Data
 ### Data Table
-### Gauge
-### Goal
 ### Metric
-## 1.3 Maps
-Coordinate Map
-Region Map
-## 1.4 Time Series
+同 Line ，无横坐标。
+### Tile Map
+同 Pie，横坐标为 GeoHash。
+### Bar
+### 其他功能
+查看查询 Resquest、Response。
  
