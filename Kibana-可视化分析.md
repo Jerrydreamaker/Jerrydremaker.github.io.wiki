@@ -14,6 +14,8 @@
 ### Horizontal Bar
 ### Line
 ### Pie
+#### metrics.Split Slices.Aggregation:Count、Sum、Unique Sum
+#### buckets.Split Slices.Aggregation:Histogram(分布)、Date Histogram、Range、Filters(过滤器)、Terms
 ### Vertical Bar
 ## 1.2 Data
 ### Data Table
