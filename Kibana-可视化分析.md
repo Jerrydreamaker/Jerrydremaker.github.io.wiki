@@ -1,7 +1,8 @@
 # 1. Visualize
 ## 1.1 Basic Charts
 ### Area
-#### metrics
+#### metrics.Y-Axis.Aggregation:对字段进行常见的统计。
+#### metrics.Y-Axis.Aggregation:同 Pie。
 * 纵坐标
 * Aggregation:所有图表都是基于 ES Aggregation 实现。
 #### buckets
