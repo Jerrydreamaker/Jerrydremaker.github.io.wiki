@@ -63,3 +63,7 @@ select * from user
 ```
 ./bin/logstash -f jdbc.conf 
 ```
+# 在 ES 中检索数据
+```
+http://127.0.0.1:9200/mysql01/_search
+```
