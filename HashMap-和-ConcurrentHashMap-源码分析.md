@@ -2,7 +2,8 @@
 ## 1.1 构造器
 * initialCapacity：初始容量，HashMap 在创建时桶的数量。
 * loadFactor：加载因子，HashMap 在容量自动增加前可以达到多满的尺度。
-* 当使用容量达到当前乘以加载因子时，容量翻倍。
+* 当 size 达到当前 Capacity 乘以加载因子时，resize 方法被调用。
+
 ```
 // 给 initialCapacity、loadFactor、threshold 赋值。
 public HashMap(int initialCapacity, float loadFactor) {
