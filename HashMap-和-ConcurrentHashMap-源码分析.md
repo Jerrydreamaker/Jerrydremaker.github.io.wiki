@@ -45,15 +45,20 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
         //如果数组为空或长度为 0，调用 resize() 方法初始化数组。
         if ((tab = table) == null || (n = tab.length) == 0)
             n = (tab = resize()).length;
+        如果 index 位为空，初始化 Node。
         if ((p = tab[i = (n - 1) & hash]) == null)
             tab[i] = newNode(hash, key, value, null);
+        如果不为空
         else {
-            Node<K,V> e; K k;
-            if (p.hash == hash &&
-                ((k = p.key) == key || (key != null && key.equals(k))))
+            Node<K,V> e; 
+            K k;
+            如果 key 值相同（同为 null,或相等），使用 e 记录 p。
+            if (p.hash == hash && ((k = p.key) == key || (key != null && key.equals(k))))
                 e = p;
+            // 如果为 红黑树
             else if (p instanceof TreeNode)
                 e = ((TreeNode<K,V>)p).putTreeVal(this, tab, hash, key, value);
+            // 如果是链表
             else {
                 for (int binCount = 0; ; ++binCount) {
                     if ((e = p.next) == null) {
@@ -68,6 +73,7 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
                     p = e;
                 }
             }
+            // 如果重复
             if (e != null) { // existing mapping for key
                 V oldValue = e.value;
                 if (!onlyIfAbsent || oldValue == null)
@@ -76,7 +82,9 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
                 return oldValue;
             }
         }
+        // 修改数
         ++modCount;
+        // size 记录键值对的数量。
         if (++size > threshold)
             resize();
         afterNodeInsertion(evict);
