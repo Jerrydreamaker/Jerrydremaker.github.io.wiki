@@ -213,3 +213,5 @@ public static <T> List<T> synchronizedList(List<T> list) {
                 new SynchronizedList<>(list));
     }
 ```
+# 参考资料
+* [Java7/8 中的 HashMap 和 ConcurrentHashMap 全解析](http://www.importnew.com/28263.html)
