@@ -308,15 +308,5 @@ final V putVal(K key, V value, boolean onlyIfAbsent) {
     }
 ```
 * ConcurrentHashMap ,key 值先 hash 到 Segment 元素，如果是写操作，则对 Segment 对象加锁。读时不加锁，并且不会导致数据不一致。普通 HashMap 如果读写并行时可能得到不一致结果，count(Segment中的size) 和 value 均使用 violate 关键字修饰，写线程任何对 value 和 violate 的改动会被读线程感知。
-## 4.3 ConcurrentSkipListSet 和 ConcurrentSkipListMap 
-* ConcurrentSkipListSet 基于 ConcurrentSkipListMap 实现
-## 4.4 调用 Collections.synchronizedList(Set、Map) 方法
-```
-public static <T> List<T> synchronizedList(List<T> list) {
-        return (list instanceof RandomAccess ?
-                new SynchronizedRandomAccessList<>(list) :
-                new SynchronizedList<>(list));
-    }
-```
 # 参考资料
 * [Java7/8 中的 HashMap 和 ConcurrentHashMap 全解析](http://www.importnew.com/28263.html)
