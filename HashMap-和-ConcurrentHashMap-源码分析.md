@@ -198,7 +198,18 @@ public ConcurrentHashMap(int initialCapacity,
         this.sizeCtl = cap;
     }
 ```
-* 数据长度必须为 2^n。将 index 与 2^(n-1) 进行与运算，相当于对 index 取模。 
+* 数据长度必须为 2^n。将 index 与 2^n-1 进行与运算，相当于对 index 取模。 
+```
+public static void main(String[] args) {
+        
+        // 2^n-1 形式为 000111，其中 1 的 个数为 n
+        // 所以高位归 0，低位保持不变，相当于取模。
+        //3=011
+        //5=101
+        System.out.println(3&5);
+
+    }
+```
 * HashMap 的线程不安全性：resize 方法死循环，在使用迭代器过程中，如果 HashMap 被修改，则可能报concurrentmodificationexception。
 * 单线程 resize，插入链表首位
 * 使用 synchronized 关键字对方法进行同步。
