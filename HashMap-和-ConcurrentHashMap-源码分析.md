@@ -211,6 +211,23 @@ public static void main(String[] args) {
     }
 ```
 * HashMap 的线程不安全性：resize 方法死循环，在使用迭代器过程中，如果 HashMap 被修改，则可能报concurrentmodificationexception。
+```
+public final void forEach(Consumer<? super K> action) {
+            Node<K,V>[] tab;
+            if (action == null)
+                throw new NullPointerException();
+            if (size > 0 && (tab = table) != null) {
+                int mc = modCount;
+                for (int i = 0; i < tab.length; ++i) {
+                    for (Node<K,V> e = tab[i]; e != null; e = e.next)
+                        action.accept(e.key);
+                }
+                // modCount 在 removeNode、putVal、clear、computeIfAbsent 方法被调用时增加。
+                if (modCount != mc)
+                    throw new ConcurrentModificationException();
+            }
+        }
+```
 * 单线程 resize，插入链表首位
 * 使用 synchronized 关键字对方法进行同步。
 * ConcurrentHashMap 持有 Segment[],Segment对象持有 HashMap 对象，并且持有 ReentrantLock,key 值先 hash 到 Segment 元素，如果是写操作，则对 Segment 对象加锁。读时不加锁，并且不会导致数据不一致。普通 HashMap 如果读写并行时可能得到不一致结果，count(Segment中的size) 和 value 均使用 violate 关键字修饰，写线程任何对 value 和 violate 的改动会被读线程感知。
