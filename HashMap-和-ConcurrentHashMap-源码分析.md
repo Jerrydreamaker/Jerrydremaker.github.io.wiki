@@ -231,7 +231,83 @@ public final void forEach(Consumer<? super K> action) {
 ```
 * 单线程 resize，插入链表首位
 * 使用 synchronized 关键字对方法进行同步。
-* ConcurrentHashMap 持有 Segment[],Segment对象持有 HashMap 对象，并且持有 ReentrantLock,key 值先 hash 到 Segment 元素，如果是写操作，则对 Segment 对象加锁。读时不加锁，并且不会导致数据不一致。普通 HashMap 如果读写并行时可能得到不一致结果，count(Segment中的size) 和 value 均使用 violate 关键字修饰，写线程任何对 value 和 violate 的改动会被读线程感知。
+# 2. 
+```
+final V putVal(K key, V value, boolean onlyIfAbsent) {
+        
+        if (key == null || value == null) throw new NullPointerException();
+        int hash = spread(key.hashCode());
+        # 记录链表长度
+        int binCount = 0;
+        # 
+        for (Node<K,V>[] tab = table;;) {
+            Node<K,V> f; int n, i, fh;
+            # 如果 table 为空，初始化。
+            if (tab == null || (n = tab.length) == 0)
+                tab = initTable();
+            # 如果数组元素为空，使用 cas 将新建的 Node 赋值给 tab。
+            //i = (n - 1) & hash
+            //f=tabAt(tab,i)
+            else if ((f = tabAt(tab, i = (n - 1) & hash)) == null) {
+                if (casTabAt(tab, i, null,
+                             new Node<K,V>(hash, key, value, null)))
+                    break;                   // no lock when adding to empty bin
+            }
+            // 如果数组元素首位不为空，MOVED=-1
+            //
+            else if ((fh = f.hash) == MOVED)
+                tab = helpTransfer(tab, f);
+            //
+            else {
+                V oldVal = null;
+                synchronized (f) {
+                    if (tabAt(tab, i) == f) {
+                        if (fh >= 0) {
+                            binCount = 1;
+                            for (Node<K,V> e = f;; ++binCount) {
+                                K ek;
+                                if (e.hash == hash &&
+                                    ((ek = e.key) == key ||
+                                     (ek != null && key.equals(ek)))) {
+                                    oldVal = e.val;
+                                    if (!onlyIfAbsent)
+                                        e.val = value;
+                                    break;
+                                }
+                                Node<K,V> pred = e;
+                                if ((e = e.next) == null) {
+                                    pred.next = new Node<K,V>(hash, key,
+                                                              value, null);
+                                    break;
+                                }
+                            }
+                        }
+                        else if (f instanceof TreeBin) {
+                            Node<K,V> p;
+                            binCount = 2;
+                            if ((p = ((TreeBin<K,V>)f).putTreeVal(hash, key,
+                                                           value)) != null) {
+                                oldVal = p.val;
+                                if (!onlyIfAbsent)
+                                    p.val = value;
+                            }
+                        }
+                    }
+                }
+                if (binCount != 0) {
+                    if (binCount >= TREEIFY_THRESHOLD)
+                        treeifyBin(tab, i);
+                    if (oldVal != null)
+                        return oldVal;
+                    break;
+                }
+            }
+        }
+        addCount(1L, binCount);
+        return null;
+    }
+```
+* ConcurrentHashMap ,key 值先 hash 到 Segment 元素，如果是写操作，则对 Segment 对象加锁。读时不加锁，并且不会导致数据不一致。普通 HashMap 如果读写并行时可能得到不一致结果，count(Segment中的size) 和 value 均使用 violate 关键字修饰，写线程任何对 value 和 violate 的改动会被读线程感知。
 ## 4.3 ConcurrentSkipListSet 和 ConcurrentSkipListMap 
 * ConcurrentSkipListSet 基于 ConcurrentSkipListMap 实现
 ## 4.4 调用 Collections.synchronizedList(Set、Map) 方法
