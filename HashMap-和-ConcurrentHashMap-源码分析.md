@@ -234,8 +234,9 @@ public final void forEach(Consumer<? super K> action) {
 # 2. 
 ```
 final V putVal(K key, V value, boolean onlyIfAbsent) {
-        
+        //对传入的参数进行合法性判断
         if (key == null || value == null) throw new NullPointerException();
+        //
         int hash = spread(key.hashCode());
         # 记录链表长度
         int binCount = 0;
