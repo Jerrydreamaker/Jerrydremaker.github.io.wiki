@@ -11,3 +11,9 @@
 
 * 非 Boolean 类型
 -XX:\<name\>=\<value\>
+
+# 命令
+* jps
+* jinfo
+* jstack
+* jmap
