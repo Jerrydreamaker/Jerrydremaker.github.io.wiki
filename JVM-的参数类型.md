@@ -6,5 +6,8 @@
 |-Xmixed|混合||
 
 # -XX 参数
-Boolean 类型
+* Boolean 类型
 -XX:[+-]\<name\>
+
+* 非 Boolean 类型
+-XX:\<name\>=\<value\>
