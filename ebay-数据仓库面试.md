@@ -119,8 +119,12 @@ Linux
 
 * Session 和 Cookie 的概念
 * Cookies：是服务器在本地机器上存储的小段文本并随每一个请求发送至同一服务器，是在客户端保持状态的方案。
-* Session：存在服务器的一种用来存放用户数据的类HashTable结构。
+* Session：存在服务器的一种用来存放用户数据的类HashTable结构。HashTable和 Session ID
+* 联系：
 * 区别：Cookies 以文本格式存储在浏览器上，存储量有限；而会话存储在服务端，可以无限量存储多个变量并且比cookie更安全。
+
+[理解Cookie和Session的区别及使用](https://blog.csdn.net/liyifan687/article/details/80077928)
+
 * 描述栈和队列的区别
 * Java 中 sleep 方法和 wait 方法的区别
 * 什么是 WeakHashMap
