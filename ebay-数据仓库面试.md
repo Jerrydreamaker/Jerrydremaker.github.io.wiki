@@ -117,11 +117,12 @@ Linux
 * 批量查找一批文件中哪些含指定字符串。
 * 定位操作系统卡的原因。
 
-Session 和 Cookie 的概念
-描述栈和队列的区别
-Java 中 sleep 方法和 wait 方法的区别
-什么是 WeakHashMap
-a==b 和 a.equals(b) 有什么区别
+* Session 和 Cookie 的概念
+cookie以文本格式存储在浏览器上，存储量有限；而会话存储在服务端，可以无限量存储多个变量并且比cookie更安全
+* 描述栈和队列的区别
+* Java 中 sleep 方法和 wait 方法的区别
+* 什么是 WeakHashMap
+* a==b 和 a.equals(b) 有什么区别
 
 ```
 select X.a,X.b,Y.c from X join Y on X.a=Y.a;
@@ -167,8 +168,6 @@ public static void main(String[] args) throws IOException {
             bw.newLine();
         }
         bw.flush();
-
-
     }
 ```
 * [Linux命令之sed批量替换字符串操作](https://www.cnblogs.com/coffy/p/5607913.html)
