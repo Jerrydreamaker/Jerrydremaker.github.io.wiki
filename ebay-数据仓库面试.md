@@ -140,5 +140,36 @@ cat input.dat |head -n 3|tail -n 2
 ```
 sed  "s/DW/DM/g" input.dat >> temp.dat
 ```
+```
+public static void main(String[] args) throws IOException {
+        /*
+        BufferedReader bf=new BufferedReader(new InputStreamReader(new FileInputStream("/Users/dreamaker/data/input.dat")));
+        BufferedWriter bw=new BufferedWriter(new FileWriter("/Users/dreamaker/data/file_name_list.txt"));
+        while (bf.read()!=-1){
+            bw.write(bf.readLine().split(",")[2].split("/")[4]);
+            bw.newLine();
+        }
+        bw.flush();*/
+
+        /*
+        BufferedReader bf=new BufferedReader(new InputStreamReader(new FileInputStream("/Users/dreamaker/data/input.dat")));
+        BufferedWriter bw=new BufferedWriter(new FileWriter("/Users/dreamaker/data/temp.dat"));
+        while (bf.read()!=-1){
+            bw.write(bf.readLine().replace("DW","DM"));
+            bw.newLine();
+        }
+        bw.flush();*/
+
+        BufferedReader bf=new BufferedReader(new InputStreamReader(new FileInputStream("/Users/dreamaker/data/input.dat")));
+        BufferedWriter bw=new BufferedWriter(new FileWriter("/Users/dreamaker/data/temp.dat"));
+        while (bf.read()!=-1){
+            bw.write(bf.readLine().replace(" ","_"));
+            bw.newLine();
+        }
+        bw.flush();
+
+
+    }
+```
 * [Linux命令之sed批量替换字符串操作](https://www.cnblogs.com/coffy/p/5607913.html)
 * [awk按照多个分隔符进行分割](https://blog.csdn.net/oppo62258801/article/details/72832441)
