@@ -128,6 +128,9 @@ Linux
 * 描述栈和队列的区别
 * Java 中 sleep 方法和 wait 方法的区别
 * 什么是 WeakHashMap
+
+[浅谈WeakHashMap](http://www.importnew.com/23182.html)
+
 * a==b 和 a.equals(b) 有什么区别
 
 ```
