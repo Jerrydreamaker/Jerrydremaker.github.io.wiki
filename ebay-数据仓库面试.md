@@ -94,6 +94,13 @@ spark 实现 topN
 
 英语
 * 英语回答为什么找新机会
+```
+I need to be more professional in big data, so I need a bigger platform and better people.
+```
+* 未来职业规划
+```
+In the next two years, I hope to become an expert in some area of big data, such as data warehouse direction.
+```
 
 hive
 * hive 建表数据格式（Parquet、ORCFile）以及优势。
@@ -130,9 +137,11 @@ Linux
 * 什么是 WeakHashMap
 
 [浅谈WeakHashMap](http://www.importnew.com/23182.html)
-
+* 功能上类似 HashMap,将数据。。。
+* 和 HashMap 的区别，WeakHashMap 中的元素弱引用，即如果元素不在其他地方被引用，就可能被垃圾回收器回收。
 * a==b 和 a.equals(b) 有什么区别
-
+* 对于基本类型，a==b 可以等同于 。
+* 对于引用类型，==表示地址相同，equals 表示值相等。 
 ```
 select X.a,X.b,Y.c from X join Y on X.a=Y.a;
 ``` 
