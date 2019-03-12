@@ -40,6 +40,8 @@ The forth project,Development of Streaming Data Computing Platform.
 
 9.shell 脚本替换文件内容
 
+
+
 10.数据倾斜调优
 # 一、Spark
 1、stage spark-stage 到理解，什么情况下会产生 stage
@@ -109,6 +111,9 @@ hive
 
 数据仓库
 * ODS 解释。
+
+[数据仓库ODS、DW和DM概念区分](https://blog.csdn.net/zhu592665411/article/details/80836770)
+
 * 维度表和事实表。
 
 Spark 
