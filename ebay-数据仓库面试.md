@@ -97,7 +97,7 @@ spark 实现 topN
 英语
 * 英语回答为什么找新机会
 ```
-I need to be more professional in big data, so I need a bigger platform and better people.
+I need to be more professional in the area of big data, so I need a bigger platform such as ebay and better people .
 ```
 * 未来职业规划
 ```
