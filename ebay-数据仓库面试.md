@@ -1,8 +1,8 @@
 # ebay 面试
 1. 英文自我介绍和项目介绍
 ```
-Hello, my name is Wang Longjiang，graduated from Anhui University. I have been working in the Institute of Aerospace Information, Chinese Academy of Sciences for two years. Focus on big data storage、calculation and data warehouse. Best at Linux and Java.
-In my space time,I would like to write blog and run,writing makes me master my knowledge Systematic,running makes relaxed and persistent.
+Good Afternoon, my name is Wang Longjiang，graduated from Anhui University. I have been working in the Institute of Aerospace Information, Chinese Academy of Sciences for two years. Focus on big data storage、calculation and data warehouse. Best at Linux and Java.
+In my space time,I would like to write blog and run,writing makes me master my knowledge well,running makes relaxed and persistent.
 ```
 ```
 The first project,Development of data warehouse , involves Hive, MapReduce.
